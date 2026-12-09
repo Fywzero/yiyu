@@ -129,6 +129,20 @@
       background: var(--bg-elevated); display: flex; align-items: center; justify-content: center;
       font-size: 11px; color: var(--text-secondary); font-weight: 600;
     }
+    .nav-item .nav-del {
+      opacity: 0; width: 20px; height: 20px; border-radius: 5px; border: none;
+      background: transparent; color: var(--text-muted); display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      transition: opacity 0.14s, background 0.14s, color 0.14s;
+    }
+    .nav-item:hover .nav-del { opacity: 1; }
+    .nav-item .nav-del:hover { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+    .btn-danger-soft {
+      background: rgba(239, 68, 68, 0.10); border-color: rgba(239, 68, 68, 0.24); color: #ef4444;
+    }
+    .btn-danger-soft:hover {
+      background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.38);
+    }
     .nav-item .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sidebar-ftr {
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -648,8 +662,12 @@
         const av = ch.avatar_url
           ? `<img class="av" src="${esc(ch.avatar_url)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
           : `<div class="av-fallback">${esc(firstChar)}</div>`;
+        const safeName = esc(ch.nickname || ch.channel_id).replace(/'/g, "");
         return `<div class="nav-item ${isAct ? "active" : ""}" onclick="openWeChatChannel('${ch.channel_id}')">
           ${av}<span class="name">${esc(ch.nickname || ch.channel_id)}</span>
+          <button type="button" class="nav-del" title="移除关注" onclick="removeWeChatChannel(event, '${ch.channel_id}', '${safeName}')">
+            <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>`;
       }).join("");
 
@@ -714,7 +732,7 @@
         avatar: ch.avatar_url,
         name: ch.nickname || cid,
         sub: ch.verification_label ? `${ch.verification_label} · 关注时间线` : "私域关注时间线 · 无算法干扰",
-        actionsHtml: `<button class="btn btn-subtle btn-sm" onclick="refreshWxChannel('${cid}')">同步该频道</button>`
+        actionsHtml: `<button class="btn btn-subtle btn-sm" onclick="refreshWxChannel('${cid}')">同步该频道</button><button class="btn btn-danger-soft btn-sm" onclick="removeWeChatChannel(event, '${cid}', '${esc(ch.nickname || cid).replace(/'/g, "")}')">移除关注</button>`
       });
       await loadNextPage();
     }
@@ -1023,6 +1041,22 @@
         setTimeout(init, 10000);
       } else {
         showToast("导入失败，请检查链接");
+      }
+    }
+
+    async function removeWeChatChannel(ev, cid, name) {
+      if (ev) ev.stopPropagation();
+      if (!confirm(`确定要取消关注并移除「${name || cid}」吗？`)) return;
+      try {
+        const r = await fetch(`/api/v1/wechat/subscriptions/${encodeURIComponent(cid)}`, { method: "DELETE" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        wxChannels = wxChannels.filter(c => c.channel_id !== cid);
+        delete wxMap[cid];
+        showToast(`已移除关注：${name || cid}`);
+        renderNavigation();
+        await openWeChatAll();
+      } catch (err) {
+        showToast("移除失败: " + err.message);
       }
     }
 
