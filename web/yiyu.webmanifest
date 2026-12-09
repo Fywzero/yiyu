@@ -1,0 +1,19 @@
+{
+  "name": "一隅",
+  "short_name": "一隅",
+  "description": "一隅 — 纯净关注视频流",
+  "start_url": "/static/feed.html?standalone=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#f4f7fb",
+  "icons": [
+    {
+      "src": "/static/yiyu-icon.png?v=12",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
