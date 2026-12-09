@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#f4f7fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="一隅" />
+  <link rel="apple-touch-icon" href="/static/icon.png" />
+  <title>一隅</title>
+  <style>
+    :root {
+      /* Default: Airy Daylight Fresh Theme */
+      --bg-app: #f4f7fb;
+      --bg-app-grad: radial-gradient(1100px 420px at 15% -5%, rgba(14, 165, 233, 0.10), transparent 60%),
+                     radial-gradient(900px 380px at 90% 0%, rgba(99, 102, 241, 0.08), transparent 55%),
+                     #f4f7fb;
+      --bg-sidebar: #ffffff;
+      --bg-topbar: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-elevated: #eef2f7;
+      --border: rgba(15, 23, 42, 0.07);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.10);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-grad: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --accent-text: #0284c7;
+      --thumb-bg: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 52%, #f1f5f9 100%);
+      --thumb-tag-bg: rgba(2, 132, 199, 0.12);
+      --thumb-tag-color: #0369a1;
+      --thumb-title-color: #334155;
+      --scroll-thumb: rgba(15, 23, 42, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    html[data-theme="dusk"] {
+      --bg-app: #131722;
+      --bg-app-grad: radial-gradient(1000px 400px at 20% -5%, rgba(14, 165, 233, 0.12), transparent 60%), #131722;
+      --bg-sidebar: #181d2a;
+      --bg-topbar: #131722;
+      --bg-surface: #1c2231;
+      --bg-surface-hover: #232a3c;
+      --bg-elevated: #262e42;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      --card-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.36);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-grad: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-text: #38bdf8;
+      --thumb-bg: linear-gradient(145deg, #1e2638 0%, #171d2b 100%);
+      --thumb-tag-bg: rgba(56, 189, 248, 0.15);
+      --thumb-tag-color: #7dd3fc;
+      --thumb-title-color: #cbd5e1;
+      --scroll-thumb: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-app);
+      background-image: var(--bg-app-grad);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    svg.ico {
+      width: 17px; height: 17px; stroke: currentColor; fill: none;
+      stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning svg { animation: spin 0.8s linear infinite; }
+
+    .shell { display: flex; width: 100%; height: 100vh; height: 100dvh; }
+    @media all and (display-mode: standalone) {
+      .topbar { padding-top: env(safe-area-inset-top); height: calc(54px + env(safe-area-inset-top)) !important; }
+      .sidebar-hdr { padding-top: calc(16px + env(safe-area-inset-top)); }
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 244px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; user-select: none; z-index: 50;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sidebar-hdr {
+      padding: 16px 16px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    .logo-mark {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--accent-grad); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+      display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .nav-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 20px; -webkit-overflow-scrolling: touch; }
+    .nav-scroll::-webkit-scrollbar { width: 4px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+    .nav-group-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; padding: 12px 10px 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px;
+      font-size: 13.5px; color: var(--text-secondary); cursor: pointer;
+      transition: background 0.14s, color 0.14s; margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .nav-item img.av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--bg-elevated); }
+    .nav-item .av-fallback {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg-elevated); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--text-secondary); font-weight: 600;
+    }
+    .nav-item .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sidebar-ftr {
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border); display: flex; gap: 8px;
+    }
+
+    /* Main Workspace */
+    .workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; }
+    .topbar {
+      height: 56px; padding: 0 20px; background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .topbar-main { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .view-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .view-badge {
+      font-size: 11.5px; color: var(--text-secondary); background: var(--bg-surface);
+      border: 1px solid var(--border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    .desktop-search { display: flex; align-items: center; gap: 8px; width: 380px; flex-shrink: 0; }
+    .search-field { position: relative; flex: 1; display: flex; align-items: center; }
+    .search-field input {
+      width: 100%; height: 36px; background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-primary); padding: 0 30px 0 34px; border-radius: 9px; font-size: 13.5px; outline: none;
+    }
+    .search-field input:focus { border-color: var(--accent); background: var(--bg-surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search-field .s-ico { position: absolute; left: 10px; color: var(--text-muted); pointer-events: none; width: 15px; height: 15px; }
+    .search-field .s-clear {
+      position: absolute; right: 6px; background: none; border: none; color: var(--text-muted);
+      width: 22px; height: 22px; cursor: pointer; display: none; align-items: center; justify-content: center;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.14s, border-color 0.14s; flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
+    .mobile-only { display: none !important; }
+
+    .mobile-search-bar { display: none; width: 100%; align-items: center; gap: 8px; }
+    .topbar.searching .topbar-main { display: none; }
+    .topbar.searching .mobile-search-bar { display: flex; }
+
+    .mobile-chips {
+      display: none; gap: 8px; overflow-x: auto; padding: 9px 14px;
+      background: var(--bg-topbar); border-bottom: 1px solid var(--border);
+      scrollbar-width: none; flex-shrink: 0; -webkit-overflow-scrolling: touch;
+    }
+    .mobile-chips::-webkit-scrollbar { display: none; }
+    .m-chip {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    }
+    .m-chip.active { background: var(--accent-grad); border-color: transparent; color: #fff; font-weight: 600; box-shadow: 0 3px 10px rgba(14, 165, 233, 0.25); }
+    .m-chip img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+
+    .btn {
+      height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: all 0.14s;
+    }
+    .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 3px 10px rgba(14, 165, 233, 0.24); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-subtle { background: var(--bg-surface); border-color: var(--border); color: var(--text-primary); }
+    .btn-subtle:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
+
+    .feed-scroll {
+      flex: 1; overflow-y: auto; padding: 18px 22px calc(28px + env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+    .feed-scroll::-webkit-scrollbar { width: 6px; }
+    .feed-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+
+    .channel-hero {
+      display: none; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--bg-surface); border: 1px solid var(--border); box-shadow: var(--card-shadow);
+      border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 18px;
+    }
+    .channel-hero.visible { display: flex; }
+    .hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hero-left img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .hero-meta { min-width: 0; }
+    .hero-meta h2 { font-size: 15.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hero-meta p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; box-shadow: var(--card-shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--card-shadow-hover); }
+    }
+    .thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-elevated); overflow: hidden; }
+    .thumb img {
+      position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block;
+      opacity: 0; transition: opacity 0.22s ease;
+    }
+    .thumb img.loaded { opacity: 1; }
+    .thumb-art {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 13px; background: var(--thumb-bg);
+    }
+    .thumb-art-tag {
+      align-self: flex-start; font-size: 10.5px; font-weight: 600;
+      color: var(--thumb-tag-color); background: var(--thumb-tag-bg); padding: 2px 8px; border-radius: 999px;
+    }
+    .thumb-art-title {
+      font-size: 12.5px; font-weight: 500; color: var(--thumb-title-color); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .dur-pill {
+      position: absolute; right: 8px; bottom: 8px; z-index: 2;
+      background: rgba(15, 23, 42, 0.76); color: #f9fafb; font-size: 11px; font-weight: 600;
+      padding: 2px 6px; border-radius: 5px; font-variant-numeric: tabular-nums;
+    }
+    .card-info { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .card-title {
+      font-size: 14px; font-weight: 500; line-height: 1.44; color: var(--text-primary);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-foot {
+      margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 12px; color: var(--text-secondary);
+    }
+    .author-link { max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .author-link.clickable:hover { color: var(--accent-text); text-decoration: underline; }
+
+    .load-more-zone {
+      padding: 22px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: var(--text-muted); font-size: 12.5px;
+    }
+
+    /* Cinema Player */
+    .cinema-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .cinema-backdrop.open { display: flex; }
+    .cinema-backdrop.pip {
+      inset: auto 16px calc(16px + env(safe-area-inset-bottom)) auto;
+      width: 360px; height: auto; padding: 0; background: transparent; backdrop-filter: none; pointer-events: none;
+    }
+    .cinema-box {
+      width: 100%; max-width: 980px;
+      background: #11131a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; pointer-events: auto;
+    }
+    .cinema-top-mobile {
+      display: none; align-items: center; justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: #0b0c10; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 10px;
+    }
+    .cinema-top-title { font-size: 13.5px; font-weight: 600; color: #f8fafc; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cinema-stage {
+      position: relative; width: 100%; background: #000;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cinema-stage video {
+      width: 100%; max-height: 74vh; max-height: 74dvh; height: auto;
+      display: block; background: #000; object-fit: contain;
+    }
+    .cinema-stage .stage-loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #cbd5e1; font-size: 13.5px; background: rgba(0,0,0,0.6); pointer-events: none; min-height: 220px;
+    }
+    .cinema-bar {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08); background: #11131a;
+    }
+    .cinema-title-desk { font-size: 14.5px; font-weight: 600; color: #f8fafc; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cinema-btns { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cinema-bar .btn-subtle { background: #1e2433; border-color: rgba(255,255,255,0.12); color: #f1f5f9; }
+    .cinema-backdrop.pip .hide-in-pip { display: none !important; }
+    .cinema-backdrop.pip .cinema-top-mobile { display: none !important; }
+    .cinema-backdrop.pip .cinema-stage video { max-height: 220px; }
+    .cinema-backdrop.pip .cinema-bar { padding: 8px 10px; }
+
+    .toast {
+      position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--accent); color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.35); display: none; z-index: 130; max-width: 90vw; text-align: center;
+    }
+
+    .sidebar-mask { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 45; }
+
+    @media (max-width: 820px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); width: 268px; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar-mask.mobile-open { display: block; }
+      .desktop-search, .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex !important; }
+      .mobile-chips { display: flex; }
+
+      .topbar { height: 52px; padding: 0 12px; }
+      .view-title { font-size: 15px; }
+      .view-badge { font-size: 11px; padding: 2px 7px; }
+      .feed-scroll { padding: 12px 12px calc(20px + env(safe-area-inset-bottom)); }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .channel-hero { padding: 12px 14px; margin-bottom: 14px; flex-wrap: wrap; }
+
+      .cinema-backdrop:not(.pip) { padding: 0; background: #000; align-items: stretch; }
+      .cinema-backdrop:not(.pip) .cinema-box {
+        max-width: none; width: 100%; height: 100%; border: none; border-radius: 0; background: #000; justify-content: space-between;
+      }
+      .cinema-backdrop:not(.pip) .cinema-top-mobile { display: flex; }
+      .cinema-backdrop:not(.pip) .cinema-title-desk { display: none; }
+      .cinema-backdrop:not(.pip) .cinema-stage { flex: 1; min-height: 0; }
+      .cinema-backdrop:not(.pip) .cinema-stage video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+      .cinema-backdrop:not(.pip) .cinema-bar { justify-content: center; background: #0b0c10; }
+      .cinema-backdrop:not(.pip) .cinema-btns { width: 100%; justify-content: space-between; }
+      .cinema-backdrop.pip { width: 250px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div id="sidebarMask" class="sidebar-mask" onclick="toggleMobileSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-hdr">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;stroke:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span>一隅</span>
+        </div>
+        <button class="icon-btn mobile-only" style="width:30px;height:30px;" onclick="toggleMobileSidebar(false)" aria-label="关闭侧栏">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-scroll">
+        <div class="nav-group-label">我的关注频道</div>
+        <div id="navAllWx" class="nav-item active" onclick="openWeChatAll()">
+          <div class="av-fallback" style="background:var(--accent);color:#fff;">
+            <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <span class="name">全部最新动态</span>
+        </div>
+        <div id="wxNavList"></div>
+      </div>
+
+      <div class="sidebar-ftr">
+        <button class="btn btn-subtle btn-sm" style="flex:1;" onclick="promptImportWeChat()">
+          <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M12 5v14M5 12h14"/></svg>
+          <span>新增关注</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header id="topbar" class="topbar">
+        <div class="topbar-main">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" onclick="toggleMobileSidebar(true)" aria-label="频道菜单">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <span id="viewTitle" class="view-title">全部最新动态</span>
+            <span id="viewBadge" class="view-badge">加载中</span>
+          </div>
+
+          <form class="desktop-search" onsubmit="submitFilterOrImport(event, 'deskInput')">
+            <div class="search-field">
+              <svg class="ico s-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="deskInput" type="text" placeholder="筛选已关注视频，或粘贴视频号链接加关注..." oninput="syncClear('deskInput','deskClear')" />
+              <button type="button" id="deskClear" class="s-clear" onclick="clearFilter()">
+                <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary">查找</button>
+          </form>
+
+          <div class="topbar-actions">
+            <button class="icon-btn mobile-only" onclick="openMobileSearch()" title="筛选或新增关注">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="切换日间清新 / 柔和夜色">
+              <svg id="themeIcon" class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button id="syncBtn" class="icon-btn" onclick="syncAllWeChat()" title="同步最新动态">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <form class="mobile-search-bar" onsubmit="submitFilterOrImport(event, 'mobInput')">
+          <div class="search-field">
+            <svg class="ico s-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="mobInput" type="search" enterkeyhint="search" placeholder="筛选已关注视频或粘贴视频号链接..." />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="height:34px;">查找</button>
+          <button type="button" class="btn btn-subtle btn-sm" style="height:34px;" onclick="closeMobileSearch()">取消</button>
+        </form>
+      </header>
+
+      <div id="mobileChips" class="mobile-chips"></div>
+
+      <div id="feedScroll" class="feed-scroll">
+        <div id="channelHero" class="channel-hero">
+          <div class="hero-left">
+            <img id="heroAvatar" src="" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+            <div class="hero-meta">
+              <h2 id="heroName"></h2>
+              <p id="heroSub"></p>
+            </div>
+          </div>
+          <div id="heroActions" style="display:flex;gap:8px;"></div>
+        </div>
+
+        <div id="videoGrid" class="grid"></div>
+
+        <div id="loadMoreZone" class="load-more-zone">
+          <span id="loadMoreText"></span>
+          <button id="loadMoreBtn" class="btn btn-subtle btn-sm" style="display:none;" onclick="loadNextPage()">加载更多</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cinemaModal" class="cinema-backdrop" onclick="onBackdropClick(event)">
+    <div class="cinema-box">
+      <div class="cinema-top-mobile">
+        <button class="icon-btn" style="width:32px;height:32px;background:transparent;border:none;color:#fff;" onclick="closeCinema()" aria-label="返回">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="cinemaTitleMob" class="cinema-top-title"></div>
+        <button class="icon-btn" style="width:32px;height:32px;background:transparent;border:none;color:#fff;" onclick="closeCinema()" aria-label="关闭">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cinemaStage" class="cinema-stage">
+        <video id="nativeVideo" controls playsinline style="display:none;"></video>
+        <div id="stageLoading" class="stage-loading" style="display:none;">正在连接高清视频流...</div>
+      </div>
+
+      <div class="cinema-bar">
+        <div id="cinemaTitleDesk" class="cinema-title-desk"></div>
+        <div class="cinema-btns">
+          <button class="btn btn-primary btn-sm hide-in-pip" style="flex:1;" onclick="copyForHermes()">
+            <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>发给 Hermes / Muse 拆解</span>
+          </button>
+          <button class="btn btn-subtle btn-sm" id="pipToggleBtn" onclick="togglePiPMode()">小窗</button>
+          <button class="btn btn-subtle btn-sm desktop-only" onclick="closeCinema()">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let wxChannels = [];
+    let wxMap = {};
+
+    let wxAllPool = [];
+    let wxAllCursor = 0;
+    let wxAllServerPage = 1;
+    let wxAllServerHasMore = true;
+
+    let viewState = {
+      mode: "WX_ALL",     // WX_ALL | WX_CHANNEL | WX_FILTER
+      channelId: null,
+      channelName: "",
+      keyword: "",
+      continuation: null,
+      hasMore: false,
+      loading: false,
+      itemsCount: 0,
+      reqToken: 0
+    };
+
+    let currentPlaying = null;
+    let isPip = false;
+
+    const thumbQueue = [];
+    let activeThumbs = 0;
+    let pauseThumbQueue = false;
+
+    function toRelativeMediaUrl(rawUrl) {
+      if (!rawUrl) return "";
+      try {
+        const u = new URL(rawUrl, location.origin);
+        if (u.pathname.startsWith("/proxy/")) return u.pathname + u.search;
+        return rawUrl;
+      } catch {
+        return rawUrl;
+      }
+    }
+
+    function enqueueThumb(imgEl, src) {
+      if (!src) return;
+      thumbQueue.push({ imgEl, src });
+      pumpThumbQueue();
+    }
+
+    function pumpThumbQueue() {
+      if (pauseThumbQueue) return;
+      while (activeThumbs < 3 && thumbQueue.length > 0) {
+        const job = thumbQueue.shift();
+        if (!document.body.contains(job.imgEl)) continue;
+        activeThumbs++;
+        const done = () => { activeThumbs = Math.max(0, activeThumbs - 1); pumpThumbQueue(); };
+        job.imgEl.onload = () => { job.imgEl.classList.add("loaded"); done(); };
+        job.imgEl.onerror = () => { done(); };
+        job.imgEl.src = job.src;
+      }
+    }
+
+    const thumbObserver = ("IntersectionObserver" in window)
+      ? new IntersectionObserver((entries) => {
+          for (const ent of entries) {
+            if (ent.isIntersecting) {
+              const img = ent.target;
+              thumbObserver.unobserve(img);
+              if (img.dataset.src) enqueueThumb(img, img.dataset.src);
+            }
+          }
+        }, { rootMargin: "300px 0px" })
+      : null;
+
+    function observeNewThumbs(grid) {
+      grid.querySelectorAll("img[data-src]:not([data-observed])").forEach(img => {
+        img.dataset.observed = "1";
+        if (thumbObserver) thumbObserver.observe(img);
+        else enqueueThumb(img, img.dataset.src);
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+
+    function fmtDur(s) {
+      if (!s || s <= 0) return "";
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+      if (h > 0) return `${h}:${m < 10 ? "0" : ""}${m}:${sec < 10 ? "0" : ""}${sec}`;
+      return `${m}:${sec < 10 ? "0" : ""}${sec}`;
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return "";
+      const d = typeof ts === "number" ? new Date(ts * 1000) : new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      const now = new Date();
+      if (d.getFullYear() === now.getFullYear()) return `${d.getMonth()+1}月${d.getDate()}日`;
+      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    }
+
+    function toggleMobileSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("mobile-open", open);
+      document.getElementById("sidebarMask").classList.toggle("mobile-open", open);
+    }
+
+    function openMobileSearch() {
+      document.getElementById("topbar").classList.add("searching");
+      document.getElementById("mobInput").focus();
+    }
+
+    function closeMobileSearch() {
+      document.getElementById("topbar").classList.remove("searching");
+    }
+
+    function syncClear(inputId, btnId) {
+      document.getElementById(btnId).style.display = document.getElementById(inputId).value ? "inline-flex" : "none";
+    }
+
+    function clearFilter() {
+      document.getElementById("deskInput").value = "";
+      document.getElementById("mobInput").value = "";
+      document.getElementById("deskClear").style.display = "none";
+      if (viewState.mode === "WX_FILTER") openWeChatAll();
+    }
+
+    function resetContextOnSwitch(clearSearch = true) {
+      toggleMobileSidebar(false);
+      closeMobileSearch();
+      thumbQueue.length = 0;
+      if (!isPip) closeCinema();
+      if (clearSearch) {
+        document.getElementById("deskInput").value = "";
+        document.getElementById("mobInput").value = "";
+        document.getElementById("deskClear").style.display = "none";
+      }
+      document.getElementById("feedScroll").scrollTop = 0;
+    }
+
+    function renderNavigation() {
+      document.getElementById("navAllWx").classList.toggle("active", viewState.mode === "WX_ALL");
+      document.getElementById("wxNavList").innerHTML = wxChannels.map(ch => {
+        const isAct = viewState.mode === "WX_CHANNEL" && viewState.channelId === ch.channel_id;
+        const firstChar = (ch.nickname || "频")[0];
+        const av = ch.avatar_url
+          ? `<img class="av" src="${esc(ch.avatar_url)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+          : `<div class="av-fallback">${esc(firstChar)}</div>`;
+        return `<div class="nav-item ${isAct ? "active" : ""}" onclick="openWeChatChannel('${ch.channel_id}')">
+          ${av}<span class="name">${esc(ch.nickname || ch.channel_id)}</span>
+        </div>`;
+      }).join("");
+
+      let chipsHtml = `<div class="m-chip ${viewState.mode === "WX_ALL" ? "active" : ""}" onclick="openWeChatAll()">全部最新</div>`;
+      for (const ch of wxChannels) {
+        const isAct = viewState.mode === "WX_CHANNEL" && viewState.channelId === ch.channel_id;
+        const av = ch.avatar_url ? `<img src="${esc(ch.avatar_url)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : "";
+        chipsHtml += `<div class="m-chip ${isAct ? "active" : ""}" onclick="openWeChatChannel('${ch.channel_id}')">${av}<span>${esc(ch.nickname)}</span></div>`;
+      }
+      document.getElementById("mobileChips").innerHTML = chipsHtml;
+    }
+
+    async function init() {
+      try {
+        const r = await fetch("/api/v1/wechat/subscriptions");
+        if (r.ok) {
+          wxChannels = (await r.json()).filter(c => c.channel_id !== "wechat-collection");
+          wxChannels.forEach(c => { wxMap[c.channel_id] = c; });
+        }
+      } catch (e) { console.error(e); }
+      renderNavigation();
+      setupInfiniteScroll();
+      await openWeChatAll();
+    }
+
+    function updateHeader(title, badgeText, heroConfig = null) {
+      document.getElementById("viewTitle").textContent = title;
+      document.getElementById("viewBadge").textContent = badgeText;
+      const hero = document.getElementById("channelHero");
+      if (!heroConfig) { hero.classList.remove("visible"); return; }
+      hero.classList.add("visible");
+      const av = document.getElementById("heroAvatar");
+      if (heroConfig.avatar) { av.src = heroConfig.avatar; av.style.display = "block"; }
+      else { av.style.display = "none"; }
+      document.getElementById("heroName").textContent = heroConfig.name || "";
+      document.getElementById("heroSub").textContent = heroConfig.sub || "";
+      document.getElementById("heroActions").innerHTML = heroConfig.actionsHtml || "";
+    }
+
+    async function openWeChatAll() {
+      resetContextOnSwitch(true);
+      const token = ++viewState.reqToken;
+      wxAllPool = [];
+      wxAllCursor = 0;
+      wxAllServerPage = 1;
+      wxAllServerHasMore = true;
+      viewState = { ...viewState, mode: "WX_ALL", channelId: null, keyword: "", hasMore: true, loading: false, itemsCount: 0, reqToken: token };
+      renderNavigation();
+      document.getElementById("videoGrid").innerHTML = "";
+      updateHeader("全部最新动态", `${wxChannels.length} 频道`);
+      await loadNextPage();
+    }
+
+    async function openWeChatChannel(cid) {
+      resetContextOnSwitch(true);
+      const ch = wxMap[cid] || { nickname: cid };
+      const token = ++viewState.reqToken;
+      viewState = { ...viewState, mode: "WX_CHANNEL", channelId: cid, channelName: ch.nickname || cid, continuation: "1", hasMore: true, loading: false, itemsCount: 0, reqToken: token };
+      renderNavigation();
+      document.getElementById("videoGrid").innerHTML = "";
+      updateHeader(ch.nickname || cid, "加载中", {
+        avatar: ch.avatar_url,
+        name: ch.nickname || cid,
+        sub: ch.verification_label ? `${ch.verification_label} · 关注时间线` : "私域关注时间线 · 无算法干扰",
+        actionsHtml: `<button class="btn btn-subtle btn-sm" onclick="refreshWxChannel('${cid}')">同步该频道</button>`
+      });
+      await loadNextPage();
+    }
+
+    async function submitFilterOrImport(e, inputId) {
+      e.preventDefault();
+      const q = document.getElementById(inputId).value.trim();
+      if (!q) { await openWeChatAll(); return; }
+      closeMobileSearch();
+
+      if (q.includes("weixin.qq.com/sph/") || q.includes("channels.weixin.qq.com")) {
+        await importWeChatUrl(q);
+        return;
+      }
+
+      document.getElementById("deskInput").value = q;
+      document.getElementById("mobInput").value = q;
+      syncClear("deskInput", "deskClear");
+
+      resetContextOnSwitch(false);
+      const token = ++viewState.reqToken;
+      viewState = { ...viewState, mode: "WX_FILTER", keyword: q.toLowerCase(), hasMore: false, loading: true, itemsCount: 0, reqToken: token };
+      renderNavigation();
+      const grid = document.getElementById("videoGrid");
+      grid.innerHTML = "";
+      updateHeader(`查找：${q}`, "检索中");
+
+      const resArr = await Promise.all(
+        wxChannels.map(ch =>
+          fetch(`/api/v1/channels/${encodeURIComponent(ch.channel_id)}/videos?continuation=1`)
+            .then(r => r.ok ? r.json() : { videos: [] })
+            .catch(() => ({ videos: [] }))
+        )
+      );
+      if (token !== viewState.reqToken) return;
+      let matched = [];
+      resArr.forEach(d => {
+        (d.videos || []).forEach(v => {
+          const item = normalizeItem(v);
+          if (item.title.toLowerCase().includes(viewState.keyword) || item.author.toLowerCase().includes(viewState.keyword)) {
+            matched.push(item);
+          }
+        });
+      });
+      matched.sort((a, b) => (b.published || 0) - (a.published || 0));
+      appendCards(matched);
+      viewState.itemsCount = matched.length;
+      viewState.loading = false;
+      document.getElementById("viewBadge").textContent = `${matched.length} 条结果`;
+      document.getElementById("loadMoreText").textContent = matched.length ? `已筛选出 ${matched.length} 条关注视频` : "在已关注频道近期动态中未找到匹配项";
+      document.getElementById("loadMoreBtn").style.display = "none";
+    }
+
+    async function loadNextPage() {
+      if (viewState.loading || !viewState.hasMore) return;
+      viewState.loading = true;
+      const myToken = viewState.reqToken;
+      const moreTxt = document.getElementById("loadMoreText");
+      const moreBtn = document.getElementById("loadMoreBtn");
+      moreTxt.textContent = "加载中...";
+      moreBtn.style.display = "none";
+
+      try {
+        let batch = [];
+        if (viewState.mode === "WX_ALL") {
+          if (wxAllCursor >= wxAllPool.length && wxAllServerHasMore) {
+            const p = wxAllServerPage;
+            const resArr = await Promise.all(
+              wxChannels.map(ch =>
+                fetch(`/api/v1/channels/${encodeURIComponent(ch.channel_id)}/videos?continuation=${p}`)
+                  .then(r => r.ok ? r.json() : { videos: [] })
+                  .catch(() => ({ videos: [] }))
+              )
+            );
+            if (myToken !== viewState.reqToken) return;
+            let fetched = [];
+            let anyNext = false;
+            resArr.forEach(d => {
+              if (d.continuation) anyNext = true;
+              (d.videos || []).forEach(v => fetched.push(normalizeItem(v)));
+            });
+            fetched.sort((a, b) => (b.published || 0) - (a.published || 0));
+            wxAllPool.push(...fetched);
+            wxAllServerPage = p + 1;
+            wxAllServerHasMore = anyNext && fetched.length > 0;
+          }
+          batch = wxAllPool.slice(wxAllCursor, wxAllCursor + 24);
+          wxAllCursor += batch.length;
+          viewState.hasMore = (wxAllCursor < wxAllPool.length) || wxAllServerHasMore;
+        } else if (viewState.mode === "WX_CHANNEL") {
+          const cont = viewState.continuation || "1";
+          const r = await fetch(`/api/v1/channels/${encodeURIComponent(viewState.channelId)}/videos?continuation=${encodeURIComponent(cont)}`);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const data = await r.json();
+          if (myToken !== viewState.reqToken) return;
+          batch = (data.videos || []).map(v => normalizeItem(v));
+          viewState.continuation = data.continuation || null;
+          viewState.hasMore = Boolean(viewState.continuation && batch.length > 0);
+        }
+
+        appendCards(batch);
+        viewState.itemsCount += batch.length;
+        document.getElementById("viewBadge").textContent = `${viewState.itemsCount}${viewState.hasMore ? "+" : ""} 条`;
+
+        if (viewState.itemsCount === 0) {
+          moreTxt.textContent = "暂无记录";
+        } else if (viewState.hasMore) {
+          moreTxt.textContent = "";
+          moreBtn.style.display = "inline-flex";
+        } else {
+          moreTxt.textContent = `已加载全部 ${viewState.itemsCount} 条`;
+        }
+      } catch (err) {
+        moreTxt.textContent = "加载失败: " + err.message;
+        moreBtn.style.display = "inline-flex";
+      } finally {
+        if (myToken === viewState.reqToken) viewState.loading = false;
+      }
+    }
+
+    function normalizeItem(v) {
+      const rawThumb = (v.videoThumbnails && v.videoThumbnails[0] && v.videoThumbnails[0].url)
+        ? toRelativeMediaUrl(v.videoThumbnails[0].url)
+        : "";
+      const cleanTitle = String(v.title || "视频动态").split("\n")[0].trim();
+      return {
+        id: v.videoId || v.video_id,
+        title: cleanTitle || "视频动态",
+        author: v.author || (wxMap[v.authorId] && wxMap[v.authorId].nickname) || "",
+        authorId: v.authorId || v.channel_id || "",
+        duration: v.lengthSeconds || v.duration_seconds || 0,
+        published: v.published || 0,
+        thumb: rawThumb
+      };
+    }
+
+    function appendCards(items) {
+      const grid = document.getElementById("videoGrid");
+      const frag = document.createDocumentFragment();
+      for (const item of items) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => playWeChat(item.id, item.title);
+
+        const tagLabel = item.author || "关注";
+        const authorClickable = item.authorId ? "clickable" : "";
+        card.innerHTML = `
+          <div class="thumb">
+            <div class="thumb-art">
+              <span class="thumb-art-tag">${esc(tagLabel)}</span>
+              <div class="thumb-art-title">${esc(item.title)}</div>
+            </div>
+            <img alt="" referrerpolicy="no-referrer" />
+            ${item.duration ? `<span class="dur-pill">${fmtDur(item.duration)}</span>` : ""}
+          </div>
+          <div class="card-info">
+            <div class="card-title">${esc(item.title)}</div>
+            <div class="card-foot">
+              <span class="author-link ${authorClickable}">${esc(item.author)}</span>
+              <span>${esc(fmtDate(item.published))}</span>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector(".thumb img");
+        if (item.thumb) imgEl.dataset.src = item.thumb;
+
+        if (item.authorId) {
+          const aEl = card.querySelector(".author-link");
+          aEl.onclick = (ev) => {
+            ev.stopPropagation();
+            openWeChatChannel(item.authorId);
+          };
+        }
+        frag.appendChild(card);
+      }
+      grid.appendChild(frag);
+      observeNewThumbs(grid);
+    }
+
+    function setupInfiniteScroll() {
+      const scroller = document.getElementById("feedScroll");
+      scroller.addEventListener("scroll", () => {
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 360) {
+          loadNextPage();
+        }
+      }, { passive: true });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !isPip) closeCinema();
+      });
+    }
+
+    async function playWeChat(videoId, title) {
+      pauseThumbQueue = true;
+      const modal = document.getElementById("cinemaModal");
+      modal.classList.add("open");
+      document.getElementById("cinemaTitleDesk").textContent = title || "正在播放";
+      document.getElementById("cinemaTitleMob").textContent = title || "正在播放";
+
+      const vid = document.getElementById("nativeVideo");
+      const loader = document.getElementById("stageLoading");
+      vid.pause(); vid.style.display = "block";
+      loader.textContent = "正在连接视频流...";
+      loader.style.display = "flex";
+
+      try {
+        const r = await fetch(`/api/v1/videos/${encodeURIComponent(videoId)}`);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const data = await r.json();
+        const rawStream = (data.formatStreams && data.formatStreams[0] && data.formatStreams[0].url) || "";
+        const streamUrl = toRelativeMediaUrl(rawStream);
+        if (!streamUrl) throw new Error("无播放流");
+
+        const cleanT = data.title ? data.title.split("\n")[0] : (title || videoId);
+        currentPlaying = {
+          id: videoId,
+          title: cleanT,
+          shareUrl: `${location.origin}/watch?v=${videoId}`
+        };
+        document.getElementById("cinemaTitleDesk").textContent = cleanT;
+        document.getElementById("cinemaTitleMob").textContent = cleanT;
+        vid.onplaying = () => { loader.style.display = "none"; pauseThumbQueue = false; pumpThumbQueue(); };
+        vid.onerror = () => { loader.textContent = "视频流加载失败，请重试"; pauseThumbQueue = false; pumpThumbQueue(); };
+        vid.src = streamUrl;
+        await vid.play().catch(() => { loader.style.display = "none"; });
+      } catch (err) {
+        loader.textContent = "加载失败: " + err.message;
+      } finally {
+        setTimeout(() => { pauseThumbQueue = false; pumpThumbQueue(); }, 2200);
+      }
+    }
+
+    function closeCinema() {
+      const modal = document.getElementById("cinemaModal");
+      const vid = document.getElementById("nativeVideo");
+      vid.pause(); vid.removeAttribute("src");
+      isPip = false;
+      modal.classList.remove("open", "pip");
+      document.getElementById("pipToggleBtn").textContent = "小窗";
+      currentPlaying = null;
+    }
+
+    function togglePiPMode() {
+      const modal = document.getElementById("cinemaModal");
+      isPip = !isPip;
+      modal.classList.toggle("pip", isPip);
+      document.getElementById("pipToggleBtn").textContent = isPip ? "放大" : "小窗";
+    }
+
+    function onBackdropClick(e) {
+      if (e.target.id === "cinemaModal" && !isPip) closeCinema();
+    }
+
+    async function copyForHermes() {
+      if (!currentPlaying) return;
+      const text = `${currentPlaying.shareUrl} 帮我整理文字稿并核验内容是否靠谱；若涉及设备或工具请查清TB/XY/PDD行情与竞品写入选品仓`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已复制链接与指令，可直接粘贴给微信 Hermes 或 Muse");
+      } catch {
+        prompt("复制以下指令发给微信 Hermes 或 Muse：", text);
+      }
+    }
+
+    async function syncAllWeChat() {
+      const btn = document.getElementById("syncBtn");
+      btn.classList.add("spinning");
+      showToast("正在同步关注频道最新动态...");
+      let ok = 0;
+      try {
+        for (const ch of wxChannels) {
+          try {
+            const r = await fetch(`/api/v1/wechat/channels/${encodeURIComponent(ch.channel_id)}/refresh`, { method: "POST" });
+            if (r.ok) ok++;
+          } catch {}
+        }
+        showToast(`已同步 ${ok} 个关注频道`);
+        if (viewState.mode === "WX_ALL") await openWeChatAll();
+        else if (viewState.mode === "WX_CHANNEL") await openWeChatChannel(viewState.channelId);
+      } finally {
+        btn.classList.remove("spinning");
+      }
+    }
+
+    async function refreshWxChannel(cid) {
+      showToast("正在同步该频道最新动态...");
+      const r = await fetch(`/api/v1/wechat/channels/${encodeURIComponent(cid)}/refresh`, { method: "POST" });
+      if (r.ok) { showToast("同步完成"); await openWeChatChannel(cid); }
+      else { showToast("同步繁忙，请稍后再试"); }
+    }
+
+    async function promptImportWeChat() {
+      const url = prompt("粘贴微信视频号分享链接（如 https://weixin.qq.com/sph/...）：");
+      if (url && url.trim()) await importWeChatUrl(url.trim());
+    }
+
+    async function importWeChatUrl(url) {
+      showToast("正在提交关注...");
+      const r = await fetch("/api/v1/wechat/imports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+      if (r.ok) {
+        showToast("已提交，约 10 秒后自动出现在频道栏");
+        setTimeout(init, 10000);
+      } else {
+        showToast("导入失败，请检查链接");
+      }
+    }
+
+    function applyTheme(theme) {
+      const isDusk = theme === "dusk";
+      if (isDusk) document.documentElement.setAttribute("data-theme", "dusk");
+      else document.documentElement.removeAttribute("data-theme");
+      const meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", isDusk ? "#131722" : "#f4f7fb");
+      const ico = document.getElementById("themeIcon");
+      if (ico) {
+        ico.innerHTML = isDusk
+          ? `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`
+          : `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+      }
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") === "dusk" ? "day" : "dusk";
+      localStorage.setItem("clean_feed_theme", cur);
+      applyTheme(cur);
+    }
+
+    applyTheme(localStorage.getItem("clean_feed_theme") || "day");
+    init();
+  </script>
+</body>
+</html>
